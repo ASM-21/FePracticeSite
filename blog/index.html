@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog / FE Mech Lab</title>
+<meta name="description" content="FE Mechanical exam prep articles. Study plans, exam strategy, retake guides. From a recent Purdue MS grad.">
+<link rel="canonical" href="https://femechlab.com/blog/">
+<link rel="icon" type="image/png" href="/favicon.png">
+
+<meta property="og:title" content="FE Mech Lab Blog">
+<meta property="og:description" content="FE Mechanical exam prep articles.">
+<meta property="og:image" content="https://femechlab.com/og-image.png">
+<meta property="og:url" content="https://femechlab.com/blog/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://femechlab.com/og-image.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_blog.css">
+<style>
+  .index-hero { margin-bottom: 56px; }
+  .index-hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(40px, 7vw, 64px);
+    line-height: 1.0;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+  }
+  .index-hero h1 em { font-style: italic; font-weight: 400; color: var(--rust); }
+  .index-hero p {
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--soft);
+    max-width: 580px;
+  }
+  .post-list { display: flex; flex-direction: column; gap: 0; }
+  .post-list a.post-card {
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+    padding: 32px 0;
+    border-top: 1.5px solid var(--line);
+    transition: padding-left 0.2s;
+  }
+  .post-list a.post-card:hover { padding-left: 12px; }
+  .post-list a.post-card:hover h2 { color: var(--rust); }
+  .post-list a.post-card:last-of-type { border-bottom: 1.5px solid var(--line); }
+  .post-card .post-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--teal);
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .post-card h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+    transition: color 0.15s;
+  }
+  .post-card h2 em { font-style: italic; font-weight: 400; color: var(--rust); }
+  .post-card .dek-small {
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--soft);
+    margin-bottom: 14px;
+    max-width: 600px;
+  }
+  .post-card .meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: var(--soft);
+    text-transform: uppercase;
+  }
+  .post-card .meta .dot { color: var(--teal); }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="site">
+  <div class="brand"><a href="/">FE MECH<span class="dot">.</span>LAB</a></div>
+  <a href="/" class="nav-link">← HOME</a>
+</header>
+
+<section class="index-hero">
+  <h1>The <em>blog</em>.</h1>
+  <p>FE Mechanical exam prep articles. Study plans, exam-day strategy, retake guides. Written by someone who just sat for the exam.</p>
+</section>
+
+<div class="post-list">
+
+  <a class="post-card" href="/blog/8-week-plan/">
+    <span class="post-num">// 01 / STUDY PLAN</span>
+    <h2>How to study for the FE Mechanical: <em>eight weeks</em> from now to passing.</h2>
+    <p class="dek-small">A realistic week-by-week plan for the FE Mechanical exam. Daily structure, weekly milestones, and the things to skip. Calibrated to actual FE content.</p>
+    <span class="meta">JUNE 2026 <span class="dot">/</span> 12 MIN READ</span>
+  </a>
+
+  <a class="post-card" href="/blog/exam-hour-by-hour/">
+    <span class="post-num">// 02 / EXAM DAY</span>
+    <h2>The FE Mechanical exam, <em>hour by hour</em>.</h2>
+    <p class="dek-small">A realistic walk-through of what each hour of the 5 hour 20 minute exam actually feels like. Pacing checkpoints, the optional break, the failure modes.</p>
+    <span class="meta">JUNE 2026 <span class="dot">/</span> 11 MIN READ</span>
+  </a>
+
+  <a class="post-card" href="/blog/failed-fe-mechanical/">
+    <span class="post-num">// 03 / RETAKE</span>
+    <h2>Failed the FE Mechanical? <em>Here's</em> what comes next.</h2>
+    <p class="dek-small">What the score report tells you, how to plan the retake, and the 12-week path forward. Most retakers pass. The plan is concrete, not vague.</p>
+    <span class="meta">JUNE 2026 <span class="dot">/</span> 10 MIN READ</span>
+  </a>
+
+  <a class="post-card" href="/blog/handbook-navigation/">
+    <span class="post-num">// 04 / HANDBOOK</span>
+    <h2>NCEES FE Reference Handbook: a <em>navigation</em> guide.</h2>
+    <p class="dek-small">How to navigate the handbook fast on exam day. The 18 equations to know cold, the lookup patterns by subject, the search strategy that turns 60-second lookups into 15-second ones.</p>
+    <span class="meta">JUNE 2026 <span class="dot">/</span> 10 MIN READ</span>
+  </a>
+
+  <a class="post-card" href="/blog/18-equations/">
+    <span class="post-num">// 05 / EQUATIONS</span>
+    <h2>The 18 equations to <em>memorize</em> before the FE Mechanical.</h2>
+    <p class="dek-small">Roughly 60 percent of FE Mech exam content reduces to these 18 equations. With unit traps, common errors, and how to actually memorize them.</p>
+    <span class="meta">JUNE 2026 <span class="dot">/</span> 9 MIN READ</span>
+  </a>
+
+  <a class="post-card" href="/blog/calculator-comparison/">
+    <span class="post-num">// 06 / CALCULATOR</span>
+    <h2>TI-36X Pro vs other FE-approved calculators: an <em>honest</em> comparison.</h2>
+    <p class="dek-small">Four calculators are approved for the FE. Three are reasonable picks. One is the right pick for most engineers. Decision tree included.</p>
+    <span class="meta">JUNE 2026 <span class="dot">/</span> 8 MIN READ</span>
+  </a>
+
+</div>
+
+<div class="cta-card">
+  <span class="cta-label">// Free</span>
+  <h3>Take the 15-minute readiness check</h3>
+  <p>A 15-question diagnostic across every FE Mechanical subject. Personalized study plan emailed to you. Free.</p>
+  <a class="btn" href="/quiz/">Take the quiz</a>
+  <a class="btn btn-secondary" href="/">Cheat sheet</a>
+</div>
+
+<footer class="site">
+  <a href="/">Home</a>
+  <a href="/quiz/">Quiz</a>
+  <a href="/privacy">Privacy</a>
+  <a href="/terms">Terms</a>
+  <a href="/refunds">Refunds</a>
+  <span>© FE Mech Lab 2026</span>
+</footer>
+
+</div>
+
+</body>
+</html>

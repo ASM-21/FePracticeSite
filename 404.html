@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 / FE Mech Lab</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Fraunces:opsz,wght@9..144,400;9..144,800;9..144,900&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #0a0e1a; --paper: #f5f1e8; --teal: #0d9488; --rust: #c2410c; --line: #2d2a24; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background-image:
+      linear-gradient(rgba(10,14,26,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(10,14,26,0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .wrap { max-width: 580px; text-align: center; position: relative; }
+  .code {
+    font-family: 'Fraunces', serif;
+    font-size: 180px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .code em { font-style: italic; font-weight: 400; color: var(--rust); }
+  .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 28px;
+  }
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+  p {
+    font-size: 17px;
+    line-height: 1.5;
+    color: #2d2a24;
+    margin-bottom: 36px;
+  }
+  .links {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  a.btn {
+    padding: 14px 24px;
+    background: var(--ink);
+    color: var(--paper);
+    text-decoration: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 2px;
+    transition: background 0.15s;
+  }
+  a.btn:hover { background: var(--teal); }
+  a.btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px solid var(--ink);
+  }
+  a.btn-secondary:hover { background: var(--ink); color: var(--paper); }
+  .formula {
+    position: absolute;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    color: var(--teal);
+    opacity: 0.3;
+    pointer-events: none;
+  }
+  .f1 { top: -40px; right: -30px; font-size: 38px; transform: rotate(8deg); }
+  .f2 { bottom: -60px; left: -40px; font-size: 32px; transform: rotate(-6deg); }
+  .brand-mark {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+  }
+  .brand-mark a { color: var(--ink); text-decoration: none; }
+  .brand-mark .dot { color: var(--teal); }
+</style>
+</head>
+<body>
+
+<div class="brand-mark"><a href="/">FE MECH<span class="dot">.</span>LAB</a></div>
+
+<div class="wrap">
+  <div class="formula f1">σ = Mc/I</div>
+  <div class="formula f2">η = 1 − T<sub>L</sub>/T<sub>H</sub></div>
+
+  <div class="label">// ERROR / 404</div>
+  <div class="code"><em>404</em></div>
+  <h1>This page does not exist.</h1>
+  <p>Either you followed a stale link, or you mistyped a URL. The page you wanted is probably on the home page or in one of the links below.</p>
+  <div class="links">
+    <a class="btn" href="/">Back to home</a>
+    <a class="btn btn-secondary" href="/quiz">Take the readiness quiz</a>
+  </div>
+</div>
+
+</body>
+</html>

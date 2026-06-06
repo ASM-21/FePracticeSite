@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The 18 Equations to Memorize Before the FE Mechanical / FE Mech Lab</title>
+<meta name="description" content="Eighteen high-frequency equations that cover roughly 60 percent of FE Mechanical exam content. Memorize these and the handbook is reserved for the lookups it is actually good at.">
+<link rel="canonical" href="https://femechlab.com/blog/18-equations/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta property="og:title" content="The 18 Equations to Memorize Before the FE Mechanical">
+<meta property="og:description" content="High-frequency equations that cover 60 percent of FE Mech content.">
+<meta property="og:image" content="https://femechlab.com/og-image.png">
+<meta property="og:url" content="https://femechlab.com/blog/18-equations/">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-06-01">
+<meta property="article:author" content="Andrew">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://femechlab.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_blog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "The 18 Equations to Memorize Before the FE Mechanical",
+  "description": "Eighteen high-frequency equations that cover roughly 60 percent of FE Mech content.",
+  "datePublished": "2026-06-01",
+  "dateModified": "2026-06-01",
+  "author": { "@type": "Person", "name": "Andrew", "url": "https://femechlab.com/" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "FE Mech Lab",
+    "logo": { "@type": "ImageObject", "url": "https://femechlab.com/favicon.png" }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://femechlab.com/blog/18-equations/" }
+}
+</script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="site">
+  <div class="brand"><a href="/">FE MECH<span class="dot">.</span>LAB</a></div>
+  <a href="/blog/" class="nav-link">← ALL POSTS</a>
+</header>
+
+<article>
+
+<span class="label">// Equations</span>
+<h1>The 18 equations to <em>memorize</em> before the FE Mechanical.</h1>
+<p class="dek">Roughly 60 percent of FE Mech exam content reduces to these 18 equations. Burn them into reflex and the handbook becomes a reference tool, not a crutch.</p>
+
+<p class="byline"><strong>BY ANDREW</strong> / JUNE 2026 / <span class="reading-time">9 MIN READ</span></p>
+
+<p>The FE Mechanical is open-handbook. You have the NCEES FE Reference Handbook PDF on a split screen, searchable. In theory, this means you do not need to memorize anything.</p>
+
+<p>In practice, opening the handbook costs you 30 to 45 seconds per lookup. Across 110 problems, that is 30 minutes of accumulated lookup time, which is exactly the buffer you need at the end of the exam for the harder problems.</p>
+
+<p>The solution is to memorize the high-frequency equations and reserve the handbook for what it is actually good at: state tables, charts, and rare formulas. These 18 equations cover roughly 60 percent of FE Mechanical content. Memorize them and the handbook becomes a reference tool, not a crutch.</p>
+
+<p>For each equation below, I include when it applies, the most common error to watch for, and which subject area you will see it in.</p>
+
+<h2>The mechanics group (Statics, Dynamics, Mechanics of Materials)</h2>
+
+<h3>1. Newton's second law</h3>
+<p><strong>F equals m a.</strong> Force is mass times acceleration. Applies whenever a body is accelerating. The common error is treating weight (m g) and mass interchangeably; F equals m a uses mass, not weight.</p>
+
+<h3>2. Hooke's law</h3>
+<p><strong>sigma equals E times epsilon.</strong> Stress equals Young's modulus times strain. Applies in the linear elastic region of a stress-strain curve. Common error: using engineering strain when true strain is required for large deformations.</p>
+
+<h3>3. Axial deformation</h3>
+<p><strong>delta equals P L over A E.</strong> Elongation under axial load. Applies to bars, rods, cables under tension or compression. Common error: dropping a factor of 1000 in the SI unit conversion (using millimeters in some terms and meters in others).</p>
+
+<h3>4. Bending stress</h3>
+<p><strong>sigma equals M c over I.</strong> Maximum bending stress in a beam. Applies wherever a beam carries a bending moment. The most common error: using the full height of a symmetric section as c instead of half the height. This single mistake is calibrated into the FE distractors deliberately.</p>
+
+<h3>5. Torsional shear stress</h3>
+<p><strong>tau equals T r over J.</strong> Shear stress in a shaft under torque. For a solid round shaft, J equals pi over 32 times D to the fourth. Common error: using D instead of D over 2 for r at the outer fiber.</p>
+
+<div class="callout">
+  <span class="c-label">// The c-vs-h trap</span>
+  <p>Bending stress problems are statistically the most-missed problems on the FE Mechanical, and the reason is almost always the c-versus-h confusion. The neutral axis of a symmetric section runs through the centroid, so c is the distance from there to the extreme fiber, which is half the height.</p>
+  <p>Write "c equals half the height" on your scratch paper at the start of every bending problem. The reflex is what protects you.</p>
+</div>
+
+<h2>The fluid mechanics group</h2>
+
+<h3>6. Density and specific weight relationship</h3>
+<p><strong>gamma equals rho times g.</strong> Specific weight is density times gravitational acceleration. Applies wherever a hydrostatic or buoyancy problem requires switching between mass-based and weight-based descriptions.</p>
+
+<h3>7. Hydrostatic pressure</h3>
+<p><strong>P equals rho g h.</strong> Pressure increases with depth in a static fluid. The most common error: forgetting that this is gauge pressure, not absolute. If the problem asks for absolute pressure, add atmospheric.</p>
+
+<h3>8. Continuity equation</h3>
+<p><strong>A-one V-one equals A-two V-two.</strong> Volume flow rate is conserved for an incompressible fluid. The fatal error: forgetting that V scales with the area ratio, which scales with the diameter squared. If a pipe diameter halves, the velocity quadruples, not doubles.</p>
+
+<h3>9. Bernoulli's equation</h3>
+<p><strong>P plus half rho V squared plus rho g z equals constant.</strong> Energy conservation along a streamline. Applies for steady, incompressible, inviscid flow. Common error: applying it across a pump (where energy is added) or a viscous loss (where energy is dissipated). When in doubt, draw the system and identify whether energy is being added or removed between the two points.</p>
+
+<div class="cta-card">
+  <span class="cta-label">// Free</span>
+  <h3>Take the 15-minute readiness check</h3>
+  <p>A 15-question diagnostic across every FE Mechanical subject. Per-subject score, personalized study plan emailed to you.</p>
+  <a class="btn" href="/quiz/">Take the readiness quiz</a>
+  <a class="btn btn-secondary" href="/">Get the free cheat sheet</a>
+</div>
+
+<h2>The thermodynamics group</h2>
+
+<h3>10. Ideal gas law</h3>
+<p><strong>P V equals m R T</strong> (mass form) or <strong>P V equals n R T</strong> (molar form). Applies for gases at moderate pressures and temperatures away from phase boundaries. The most common error: using temperature in Celsius instead of Kelvin. Always convert.</p>
+
+<h3>11. First law of thermodynamics</h3>
+<p><strong>Q minus W equals delta U.</strong> Heat added to a system minus work done by the system equals change in internal energy. The sign convention is what trips people: work done by the system is positive, work done on the system is negative. Some textbooks use the opposite convention. The NCEES handbook uses Q minus W. Stay with that.</p>
+
+<h3>12. Carnot efficiency</h3>
+<p><strong>eta equals 1 minus T-low over T-high.</strong> Maximum possible efficiency of a heat engine between two reservoirs. Applies only at reversible Carnot conditions; real engines are always lower. The common error: using temperatures in Celsius. The Carnot formula requires absolute temperature.</p>
+
+<h2>The heat transfer group</h2>
+
+<h3>13. Newton's law of cooling (convection)</h3>
+<p><strong>Q equals h A times delta T.</strong> Convective heat transfer rate. Applies for forced or natural convection from a surface to a fluid. Common error: confusing the convection coefficient (h, watts per square meter-Kelvin) with the conduction coefficient (k, watts per meter-Kelvin).</p>
+
+<h3>14. Fourier's law (conduction)</h3>
+<p><strong>Q equals minus k A times dT over dx.</strong> Conductive heat flux through a material. The negative sign indicates heat flows from hot to cold. Common error: dropping the area term when the problem gives heat flux (Q over A) instead of heat rate (Q).</p>
+
+<h3>15. Radiation (Stefan-Boltzmann)</h3>
+<p><strong>Q equals epsilon sigma A times (T-surface to the fourth minus T-surroundings to the fourth).</strong> Radiative heat transfer between a body and its surroundings. Sigma is the Stefan-Boltzmann constant (5.67 times 10 to the minus 8). Common error: using Celsius. Radiation requires absolute temperature (Kelvin) raised to the fourth power, where small temperature differences become large numerical differences.</p>
+
+<h2>The vibrations and dynamics group</h2>
+
+<h3>16. Natural frequency of a spring-mass system</h3>
+<p><strong>omega-n equals square root of k over m, and f equals omega-n over 2 pi.</strong> Two equations, one unit. omega-n is angular frequency in radians per second; f is frequency in hertz. The common error is reporting omega-n as if it were f, forgetting the 2 pi conversion. If your answer in hertz is the same as your computed angular frequency, you skipped a step.</p>
+
+<h2>The engineering economics group</h2>
+
+<h3>17. Single payment present worth</h3>
+<p><strong>P equals F times (1 plus i) to the minus n.</strong> Present worth of a single future payment. F is the future amount, i is the interest rate per period, n is the number of periods. The common error: confusing i (interest rate per period) with annual rate when the periods are not annual.</p>
+
+<h3>18. Uniform series present worth factor (P over A)</h3>
+<p><strong>P over A equals [(1 plus i) to the n minus 1] divided by [i times (1 plus i) to the n].</strong> Converts a uniform annual cash flow into a present worth lump sum. Multiply A (the annual payment) by this factor to get P. The handbook has a table of these factors for common i and n values; memorize the formula so you can verify the table lookup.</p>
+
+<h2>Why these 18 and not 30</h2>
+
+<p>A longer list of equations to memorize sounds more comprehensive, but the cognitive cost of memorizing 30 equations exceeds the benefit. By the time you have 30 in your head, several will blur with each other under exam-time stress, and you will mis-recall the wrong one for the wrong problem.</p>
+
+<p>18 is calibrated. Each equation on this list either appears on the FE multiple times, takes a long time to look up if you forget it, or has a unit trap that requires conscious attention. Equations not on this list are either rare on the FE, or fast to look up, or have no real common-error pattern.</p>
+
+<p>If you have to choose between memorizing one additional equation or working five additional practice problems, choose the practice problems. The reflex of recognizing which equation a problem requires is more valuable than knowing one more equation cold.</p>
+
+<h2>How to actually memorize them</h2>
+
+<p>Reading this list does not memorize the equations. Working problems that use them does.</p>
+
+<ol>
+  <li>Write each equation on an index card or in a single document. Format does not matter; the act of writing does.</li>
+  <li>For each equation, write the units of every variable next to it. Most equation errors are unit errors.</li>
+  <li>Solve five problems that use each equation. Aim for fifteen minutes of practice per equation. Total: about 4.5 hours of focused work to internalize all 18.</li>
+  <li>Re-test yourself by writing all 18 from memory on a blank page after one week. The ones you cannot reproduce are the ones that need more practice.</li>
+</ol>
+
+<p>Most engineers can lock in these 18 in one focused weekend. Then they are reflexes, not retrievals.</p>
+
+<div class="cta-card">
+  <span class="cta-label">// Free</span>
+  <h3>The FE Mechanical Formula Survival Guide</h3>
+  <p>All 18 equations on this page plus the rest of the high-frequency formulas. Three pages, all eight subjects. Delivered to your inbox in two minutes.</p>
+  <a class="btn" href="/">Get the cheat sheet</a>
+</div>
+
+</article>
+
+<div class="related">
+  <h4>Read next</h4>
+  <div class="related-grid">
+    <a class="related-card" href="/blog/handbook-navigation/">
+      <span class="r-num">04.</span>
+      <h5>NCEES FE Reference Handbook: A Navigation Guide</h5>
+      <p>How to navigate the handbook fast. Search by symbol, not by concept.</p>
+    </a>
+    <a class="related-card" href="/blog/8-week-plan/">
+      <span class="r-num">01.</span>
+      <h5>How to Study for the FE Mechanical: 8 Weeks From Now to Passing</h5>
+      <p>Week-by-week plan, daily structure, what to skip.</p>
+    </a>
+  </div>
+</div>
+
+<footer class="site">
+  <a href="/">Home</a>
+  <a href="/quiz/">Quiz</a>
+  <a href="/blog/">Blog</a>
+  <a href="/privacy">Privacy</a>
+  <a href="/terms">Terms</a>
+  <a href="/refunds">Refunds</a>
+  <span>© FE Mech Lab 2026</span>
+</footer>
+
+</div>
+
+</body>
+</html>

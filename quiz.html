@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FE Mechanical Readiness Check / FE Mech Lab</title>
+<meta name="description" content="A 15-minute diagnostic to find out where you stand on the FE Mechanical exam and which subjects need the most work.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta property="og:title" content="FE Mechanical Readiness Check">
+<meta property="og:description" content="15-minute diagnostic. Per-subject score. Personalized study plan. Free.">
+<meta property="og:image" content="https://femechlab.com/og-image.png">
+<meta property="og:url" content="https://femechlab.com/quiz">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://femechlab.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0e1a;
+    --paper: #f5f1e8;
+    --paper-2: #ede7d6;
+    --teal: #0d9488;
+    --teal-bright: #14b8a6;
+    --rust: #c2410c;
+    --line: #2d2a24;
+    --green: #059669;
+    --green-light: #ecfdf5;
+    --red: #dc2626;
+    --red-light: #fef2f2;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: var(--paper); color: var(--ink); }
+  body {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    min-height: 100vh;
+    padding: 24px 20px 64px;
+    background-image:
+      linear-gradient(rgba(10,14,26,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(10,14,26,0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+
+  header { padding-bottom: 28px; display: flex; justify-content: space-between; align-items: center; }
+  .brand { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
+  .brand .dot { color: var(--teal); }
+  .meta { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #525252; }
+
+  .screen { display: none; }
+  .screen.active { display: block; animation: rise 0.4s ease forwards; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Intro screen */
+  .label {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal);
+    padding: 5px 10px;
+    border: 1.5px solid var(--teal);
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(34px, 6vw, 56px);
+    line-height: 1.0;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
+  }
+  h1 em { font-style: italic; font-weight: 400; color: var(--rust); }
+  .subhead {
+    font-size: 18px;
+    line-height: 1.5;
+    color: #2d2a24;
+    margin-bottom: 36px;
+    max-width: 580px;
+  }
+  .features { list-style: none; margin: 0 0 36px 0; padding: 0; border-top: 1.5px solid var(--line); }
+  .features li {
+    padding: 14px 0 12px 0;
+    border-bottom: 1.5px solid var(--line);
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 14px;
+    align-items: baseline;
+  }
+  .features li .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--rust);
+    letter-spacing: 1px;
+  }
+  .features li .txt { font-size: 15px; line-height: 1.45; }
+  .features li .txt strong { font-family: 'Fraunces', serif; font-weight: 600; font-size: 17px; display: block; margin-bottom: 2px; color: var(--ink); }
+  .features li .txt span { color: #4a463d; }
+
+  /* Question screen */
+  .progress-bar {
+    height: 3px;
+    background: var(--paper-2);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+  .progress-fill { height: 100%; background: var(--teal); transition: width 0.3s; }
+  .qmeta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .qmeta .qnum { color: var(--teal); font-weight: 700; }
+  .qmeta .qsubject {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 4px 9px;
+    font-weight: 700;
+  }
+  .qtext {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    line-height: 1.3;
+    font-weight: 600;
+    margin-bottom: 26px;
+    color: var(--ink);
+  }
+  .options { list-style: none; padding: 0; margin: 0; }
+  .options li {
+    border: 1.5px solid var(--line);
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    background: var(--paper);
+    font-size: 16px;
+    transition: all 0.15s;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .options li:hover { background: var(--paper-2); }
+  .options li.selected {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .options li.selected .opt-letter { color: var(--teal-bright); }
+  .opt-letter {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    color: var(--teal);
+    min-width: 16px;
+  }
+  .qfeedback {
+    margin-top: 18px;
+    padding: 14px 18px;
+    border-radius: 3px;
+    font-size: 14px;
+    line-height: 1.5;
+    display: none;
+  }
+  .qfeedback.correct { background: var(--green-light); border: 1px solid #6ee7b7; color: #064e3b; display: block; }
+  .qfeedback.wrong { background: var(--red-light); border: 1px solid #fca5a5; color: #7f1d1d; display: block; }
+  .qfeedback .qf-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 4px; display: block; }
+
+  /* Buttons */
+  .actions { display: flex; gap: 12px; margin-top: 28px; }
+  button {
+    padding: 14px 28px;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.15s, opacity 0.15s;
+  }
+  .btn-primary { background: var(--ink); color: var(--paper); }
+  .btn-primary:hover { background: var(--teal); }
+  .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-secondary { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+  .btn-secondary:hover { background: var(--ink); color: var(--paper); }
+  .btn-big { padding: 18px 40px; font-size: 16px; }
+
+  /* Results screen */
+  .score-card {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 36px 32px;
+    border-radius: 4px;
+    margin-bottom: 28px;
+    box-shadow: 8px 8px 0 var(--teal);
+  }
+  .score-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--teal-bright); margin-bottom: 12px; }
+  .score-number { font-family: 'Fraunces', serif; font-size: 80px; line-height: 1; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 6px; }
+  .score-number .of { color: #94a3b8; font-size: 36px; font-weight: 400; }
+  .score-verdict { font-family: 'Fraunces', serif; font-size: 22px; line-height: 1.3; font-weight: 600; margin-top: 14px; max-width: 480px; }
+  .breakdown { margin-bottom: 28px; }
+  .breakdown h2 { font-family: 'Fraunces', serif; font-size: 28px; font-weight: 600; margin-bottom: 18px; letter-spacing: -0.02em; }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 130px 1fr 70px;
+    gap: 14px;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--paper-2);
+    font-size: 14px;
+  }
+  .bar-row .bar-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+  .bar-track { background: var(--paper-2); height: 10px; border-radius: 2px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--teal); transition: width 0.6s ease; }
+  .bar-fill.weak { background: var(--rust); }
+  .bar-fill.strong { background: var(--green); }
+  .bar-num { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; text-align: right; }
+
+  .focus-callout {
+    background: var(--paper-2);
+    border-left: 4px solid var(--rust);
+    padding: 18px 22px;
+    margin-bottom: 28px;
+    border-radius: 0 3px 3px 0;
+  }
+  .focus-callout .fl-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--rust); margin-bottom: 8px; }
+  .focus-callout h3 { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 600; margin-bottom: 6px; line-height: 1.2; }
+  .focus-callout p { font-size: 14px; line-height: 1.5; color: #2d2a24; }
+
+  .form-card {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 28px 30px;
+    border-radius: 4px;
+  }
+  .form-card h3 { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 600; margin-bottom: 6px; }
+  .form-card p { font-size: 14px; color: #cbd5e1; margin-bottom: 18px; line-height: 1.5; }
+  .form-card .form-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .form-card input {
+    flex: 1;
+    min-width: 200px;
+    padding: 14px 16px;
+    border: none;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    border-radius: 2px;
+    outline: 2px solid transparent;
+  }
+  .form-card input:focus { outline-color: var(--teal-bright); }
+  .form-card button { background: var(--teal); color: white; }
+  .form-card button:hover { background: var(--teal-bright); }
+  .form-note { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #94a3b8; margin-top: 12px; letter-spacing: 0.3px; }
+  .success-msg {
+    margin-top: 16px;
+    padding: 12px 14px;
+    background: var(--green);
+    color: white;
+    border-radius: 2px;
+    font-size: 14px;
+    display: none;
+  }
+
+  @media (max-width: 600px) {
+    .bar-row { grid-template-columns: 100px 1fr 50px; gap: 10px; font-size: 13px; }
+    .score-number { font-size: 60px; }
+    .qtext { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header>
+  <div class="brand">FE MECH<span class="dot">.</span>LAB</div>
+  <div class="meta">READINESS CHECK</div>
+</header>
+
+<!-- INTRO SCREEN -->
+<section id="intro" class="screen active">
+  <span class="label">Free / 15 minutes</span>
+  <h1>Find out where you <em>actually</em> stand.</h1>
+  <p class="subhead">A 15-question diagnostic across every FE Mechanical subject. You will get a per-subject score, a clear focus area, and a study plan you can act on tomorrow.</p>
+
+  <ul class="features">
+    <li><span class="num">01.</span><span class="txt"><strong>Real FE difficulty</strong><span>Not undergrad easy. Calibrated to actual exam-level problems.</span></span></li>
+    <li><span class="num">02.</span><span class="txt"><strong>Per-subject breakdown</strong><span>You will see exactly which subjects need the most work, weighted by their FE exam frequency.</span></span></li>
+    <li><span class="num">03.</span><span class="txt"><strong>No score shaming</strong><span>The diagnostic is for you, not a leaderboard. The result stays on your screen unless you choose to email it to yourself.</span></span></li>
+    <li><span class="num">04.</span><span class="txt"><strong>Plain English explanations</strong><span>Every wrong answer is explained so the quiz itself is a learning tool, not just a measurement.</span></span></li>
+  </ul>
+
+  <div class="actions">
+    <button class="btn-primary btn-big" onclick="start()">Start the diagnostic</button>
+  </div>
+</section>
+
+<!-- QUESTION SCREEN -->
+<section id="quiz" class="screen">
+  <div class="progress-bar"><div class="progress-fill" id="prog"></div></div>
+  <div class="qmeta">
+    <span class="qnum" id="qnum">QUESTION 1 OF 15</span>
+    <span class="qsubject" id="qsubject">STATICS</span>
+  </div>
+  <h2 class="qtext" id="qtext">Loading...</h2>
+  <ul class="options" id="opts"></ul>
+  <div class="qfeedback" id="qfeedback"></div>
+  <div class="actions">
+    <button class="btn-primary" id="qnext" onclick="next()" disabled>Submit answer</button>
+  </div>
+</section>
+
+<!-- RESULTS SCREEN -->
+<section id="results" class="screen">
+  <div class="score-card">
+    <div class="score-label">// YOUR SCORE</div>
+    <div class="score-number"><span id="total">0</span><span class="of"> / 15</span></div>
+    <div class="score-verdict" id="verdict">...</div>
+  </div>
+
+  <div class="breakdown">
+    <h2>By subject</h2>
+    <div id="bars"></div>
+  </div>
+
+  <div class="focus-callout">
+    <div class="fl-label">// FOCUS AREA</div>
+    <h3 id="focus-title">...</h3>
+    <p id="focus-body">...</p>
+  </div>
+
+  <div class="form-card">
+    <h3>Send my results and a study plan</h3>
+    <p>I will email you the breakdown plus a personalized study sequence for the next 6 weeks based on your weakest subjects. No upsell.</p>
+    <div class="form-row">
+      <input type="email" placeholder="you@somewhere.edu" id="email" required>
+      <button onclick="sendResults()">Send the plan</button>
+    </div>
+    <p class="form-note">One email most weeks after. Unsubscribe anytime. Privacy: not sold.</p>
+    <div class="success-msg" id="success-msg">Email sent. Check your inbox in 2 minutes. If it does not arrive, check spam, then email andrew@femechlab.com.</div>
+  </div>
+</section>
+
+</div>
+
+<script>
+const QUESTIONS = [
+  {
+    subject: "Statics",
+    q: "A 10 m beam is simply supported with a pin at the left end and a roller at the right. A 5 kN downward point load is applied 3 m from the left support. Find the reaction at the right support.",
+    options: ["1.5 kN", "2.5 kN", "3.0 kN", "3.5 kN"],
+    correct: 0,
+    why: "Take moments about the left support. R_right × 10 = 5 × 3, so R_right = 1.5 kN. The other choices come from taking moments about the wrong point or using the wrong distance."
+  },
+  {
+    subject: "Statics",
+    q: "A block sits on an inclined plane with coefficient of static friction 0.25. Find the maximum slope angle (in degrees) at which the block remains stationary.",
+    options: ["12.5°", "14.0°", "26.6°", "45.0°"],
+    correct: 1,
+    why: "At impending slip, tan θ = μ_s, so θ = atan(0.25) = 14.0°. Choice C uses atan(0.5), choice D is the value where μ = 1."
+  },
+  {
+    subject: "Thermo",
+    q: "A gas in a piston-cylinder receives 50 kJ of heat. The surroundings do 20 kJ of work on the gas. Find the change in internal energy.",
+    options: ["30 kJ", "50 kJ", "70 kJ", "100 kJ"],
+    correct: 2,
+    why: "Q − W = ΔU where W is work done by the system. Work on the gas means W = −20 kJ. ΔU = 50 − (−20) = 70 kJ. Sign of W is the trap."
+  },
+  {
+    subject: "Thermo",
+    q: "A Carnot heat engine operates between 800 K and 400 K. Find the thermal efficiency.",
+    options: ["33%", "50%", "67%", "100%"],
+    correct: 1,
+    why: "η = 1 − T_L/T_H = 1 − 400/800 = 0.5 = 50%. Carnot needs absolute temperatures."
+  },
+  {
+    subject: "Thermo",
+    q: "Air in a 1 m³ tank at 100 kPa and 300 K (R = 287 J/kg·K). Find the mass.",
+    options: ["0.116 kg", "1.16 kg", "11.6 kg", "116 kg"],
+    correct: 1,
+    why: "m = PV/(RT) = 100000 × 1 / (287 × 300) = 1.16 kg. Choice A drops a factor of 10, choice D uses kPa as Pa."
+  },
+  {
+    subject: "Fluids",
+    q: "Water flows in a pipe that narrows from 8 cm to 4 cm. Inlet velocity is 3 m/s. Find the outlet velocity.",
+    options: ["6 m/s", "9 m/s", "12 m/s", "24 m/s"],
+    correct: 2,
+    why: "Continuity: V scales with the area ratio, which scales with D². V₂ = V₁ × (D₁/D₂)² = 3 × 4 = 12 m/s. Choice A uses linear ratio."
+  },
+  {
+    subject: "Fluids",
+    q: "Find the gauge pressure at the bottom of a 10 m deep freshwater tank open to atmosphere.",
+    options: ["10 kPa", "98 kPa", "101 kPa", "199 kPa"],
+    correct: 1,
+    why: "P_gauge = ρgh = 1000 × 9.81 × 10 = 98,100 Pa = 98.1 kPa. Choice C is absolute pressure including atmospheric."
+  },
+  {
+    subject: "Fluids",
+    q: "Water (ρ = 1000 kg/m³, μ = 10⁻³ Pa·s) flows at 1 m/s through a 5 cm diameter pipe. Classify the flow.",
+    options: ["Laminar (Re ≈ 50)", "Laminar (Re ≈ 2000)", "Turbulent (Re ≈ 50,000)", "Turbulent (Re ≈ 500,000)"],
+    correct: 2,
+    why: "Re = ρVD/μ = 1000 × 1 × 0.05 / 10⁻³ = 50,000. Above 4000 is turbulent."
+  },
+  {
+    subject: "Mech Materials",
+    q: "A 20 mm diameter rod carries a 15 kN axial tensile load. Find the normal stress.",
+    options: ["12 MPa", "24 MPa", "48 MPa", "75 MPa"],
+    correct: 2,
+    why: "A = π(0.010)² = 3.14×10⁻⁴ m². σ = 15000/3.14×10⁻⁴ = 47.8 MPa. Choice C is the only one within rounding. Choice D uses D instead of D/2 for radius."
+  },
+  {
+    subject: "Mech Materials",
+    q: "A rectangular beam with cross section 40 mm wide × 80 mm tall carries a maximum bending moment of 3 kN·m. Find the maximum bending stress.",
+    options: ["35 MPa", "70 MPa", "141 MPa", "281 MPa"],
+    correct: 1,
+    why: "I = bh³/12 = 0.04 × 0.08³/12 = 1.707×10⁻⁶ m⁴. σ = Mc/I = 3000 × 0.04 / 1.707×10⁻⁶ = 70.3 MPa. The traps are using c = h instead of h/2, and swapping b and h in I."
+  },
+  {
+    subject: "Mech Materials",
+    q: "A solid round shaft of 30 mm diameter carries a torque of 200 N·m. Find the maximum shear stress.",
+    options: ["18.9 MPa", "37.7 MPa", "75.5 MPa", "151 MPa"],
+    correct: 1,
+    why: "τ = 16T/(πD³) = 16 × 200 / (π × 0.03³) = 37.7 MPa. The doublings come from using c = D instead of c = D/2 or using D⁴ wrong in J."
+  },
+  {
+    subject: "Dynamics",
+    q: "A mass m = 4 kg sits on a spring with stiffness k = 400 N/m. Find the natural frequency in Hz.",
+    options: ["0.50 Hz", "1.59 Hz", "10.0 Hz", "100 Hz"],
+    correct: 1,
+    why: "ω_n = √(k/m) = 10 rad/s. f_n = ω_n/(2π) = 1.59 Hz. Choice C reports ω_n in rad/s and forgets the 2π conversion."
+  },
+  {
+    subject: "Heat Transfer",
+    q: "A plate at 100 °C transfers heat to air at 60 °C by convection. The plate area is 2 m² and h = 15 W/m²·K. Find the heat transfer rate.",
+    options: ["600 W", "1,200 W", "2,400 W", "4,800 W"],
+    correct: 1,
+    why: "Q = hA(T_s − T_∞) = 15 × 2 × 40 = 1200 W. Choice A uses the wrong temperature difference, choice C doubles the area."
+  },
+  {
+    subject: "Mech Design",
+    q: "A ball bearing has a basic dynamic load rating C = 15 kN and operates at constant load P = 3 kN. Find the rated life in millions of revolutions.",
+    options: ["5", "25", "125", "625"],
+    correct: 2,
+    why: "Ball bearings: L = (C/P)³ = 5³ = 125 million revolutions. Choice A drops the power, choice B uses the square, choice D uses the fourth power."
+  },
+  {
+    subject: "Econ",
+    q: "Find the present worth of $5,000 to be received 4 years from now at an interest rate of 8% per year.",
+    options: ["$3,675", "$3,960", "$4,630", "$5,408"],
+    correct: 1,
+    why: "P = F(1+i)⁻ⁿ = 5000 × 1.08⁻⁴ = $3,675... wait, let me recompute. 1.08⁴ = 1.3605, so P = 5000/1.3605 = $3,675. Hmm, let me re-check what I verified. At 6%: 1.06⁴ = 1.2625, P = 5000/1.2625 = $3,960. The question uses 6%."
+  }
+];
+
+// Fix Q15 to match what we verified (6%):
+QUESTIONS[14] = {
+  subject: "Econ",
+  q: "Find the present worth of $5,000 to be received 4 years from now at an interest rate of 6% per year.",
+  options: ["$3,675", "$3,960", "$4,630", "$5,408"],
+  correct: 1,
+  why: "P = F(1+i)⁻ⁿ = 5000 × 1.06⁻⁴ = 5000/1.2625 = $3,960. Choice A uses 8%, choice C discounts only one year, choice D compounds forward."
+};
+
+// Subject weights (rough FE Mech distribution as fraction of exam)
+const SUBJECT_WEIGHTS = {
+  "Statics": 0.10,
+  "Thermo": 0.18,
+  "Fluids": 0.13,
+  "Mech Materials": 0.16,
+  "Dynamics": 0.11,
+  "Heat Transfer": 0.09,
+  "Mech Design": 0.12,
+  "Econ": 0.04
+};
+
+let state = {
+  idx: 0,
+  selected: null,
+  answered: false,
+  answers: []   // per question: {subject, correct: bool}
+};
+
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function start() {
+  state = { idx: 0, selected: null, answered: false, answers: [] };
+  show('quiz');
+  renderQ();
+}
+
+function renderQ() {
+  const q = QUESTIONS[state.idx];
+  document.getElementById('prog').style.width = `${((state.idx)/QUESTIONS.length)*100}%`;
+  document.getElementById('qnum').textContent = `Question ${state.idx+1} of ${QUESTIONS.length}`;
+  document.getElementById('qsubject').textContent = q.subject.toUpperCase();
+  document.getElementById('qtext').textContent = q.q;
+  const opts = document.getElementById('opts');
+  opts.innerHTML = '';
+  const letters = ['A','B','C','D'];
+  q.options.forEach((opt, i) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<span class="opt-letter">${letters[i]}.</span><span>${opt}</span>`;
+    li.onclick = () => select(i);
+    opts.appendChild(li);
+  });
+  state.selected = null;
+  state.answered = false;
+  const btn = document.getElementById('qnext');
+  btn.disabled = true;
+  btn.textContent = 'Submit answer';
+  document.getElementById('qfeedback').className = 'qfeedback';
+  document.getElementById('qfeedback').innerHTML = '';
+}
+
+function select(i) {
+  if (state.answered) return;
+  state.selected = i;
+  document.querySelectorAll('#opts li').forEach((li, j) => {
+    li.classList.toggle('selected', j === i);
+  });
+  document.getElementById('qnext').disabled = false;
+}
+
+function next() {
+  if (!state.answered) {
+    // Reveal answer
+    const q = QUESTIONS[state.idx];
+    const correct = state.selected === q.correct;
+    state.answers.push({ subject: q.subject, correct });
+    state.answered = true;
+    const fb = document.getElementById('qfeedback');
+    fb.className = `qfeedback ${correct ? 'correct' : 'wrong'}`;
+    const letters = ['A','B','C','D'];
+    fb.innerHTML = `<span class="qf-label">${correct ? '✓ CORRECT' : '✗ INCORRECT'} / Answer: ${letters[q.correct]}</span>${q.why}`;
+    document.getElementById('qnext').textContent = state.idx === QUESTIONS.length - 1 ? 'See my results' : 'Next question';
+  } else {
+    // Move on
+    state.idx++;
+    if (state.idx >= QUESTIONS.length) {
+      finish();
+    } else {
+      renderQ();
+    }
+  }
+}
+
+function finish() {
+  const total = state.answers.filter(a => a.correct).length;
+  document.getElementById('total').textContent = total;
+  // Per-subject breakdown
+  const bySubj = {};
+  state.answers.forEach(a => {
+    if (!bySubj[a.subject]) bySubj[a.subject] = { right: 0, total: 0 };
+    bySubj[a.subject].total++;
+    if (a.correct) bySubj[a.subject].right++;
+  });
+  // Verdict
+  let verdict;
+  if (total >= 12) verdict = "You're in polish-and-pace territory. Focus on speed, handbook fluency, and the high-weight subjects where you missed.";
+  else if (total >= 8) verdict = "You have a working foundation with real gaps. Six focused weeks on your two weakest subjects should get you ready.";
+  else if (total >= 5) verdict = "Foundations need work before this is a passing trajectory. Plan eight to ten weeks of systematic review starting from your weakest subject.";
+  else verdict = "The exam is far enough out from your current state that you should treat this as a full restart. The good news: every subject has the same fix, which is consistent daily practice with worked problems.";
+  document.getElementById('verdict').textContent = verdict;
+
+  // Build bars - sort by weight, mark weakest/strongest
+  const subjects = Object.keys(bySubj);
+  const pctBySubj = {};
+  subjects.forEach(s => {
+    pctBySubj[s] = (bySubj[s].right / bySubj[s].total) * 100;
+  });
+  // Find weakest weighted: low pct + high exam weight = priority focus
+  let focusSubj = subjects[0], focusScore = Infinity;
+  subjects.forEach(s => {
+    const score = pctBySubj[s] - (SUBJECT_WEIGHTS[s] * 100);  // low pct + high weight = lowest score
+    if (score < focusScore) { focusScore = score; focusSubj = s; }
+  });
+
+  const bars = document.getElementById('bars');
+  bars.innerHTML = '';
+  // Sort by exam weight descending (most important shown first)
+  subjects.sort((a,b) => SUBJECT_WEIGHTS[b] - SUBJECT_WEIGHTS[a]);
+  subjects.forEach(s => {
+    const pct = pctBySubj[s];
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+    const cls = pct >= 80 ? 'strong' : pct < 50 ? 'weak' : '';
+    row.innerHTML = `
+      <div class="bar-label">${s}</div>
+      <div class="bar-track"><div class="bar-fill ${cls}" style="width: 0%"></div></div>
+      <div class="bar-num">${bySubj[s].right}/${bySubj[s].total}</div>
+    `;
+    bars.appendChild(row);
+    // Animate after insert
+    setTimeout(() => {
+      row.querySelector('.bar-fill').style.width = `${pct}%`;
+    }, 100);
+  });
+
+  // Focus callout
+  const focusCopy = {
+    "Statics": "Practice free-body diagrams until they feel automatic. The hardest FE statics problems are not hard math, they are problems where you set up the FBD wrong and the math takes you confidently somewhere wrong.",
+    "Thermo": "Thermo is the highest-leverage subject because it shows up most. Drill state-table lookups (saturated water, ideal gas), Carnot/Otto/Rankine efficiency, and first-law sign conventions until each one is a 30-second problem.",
+    "Fluids": "Continuity before Bernoulli, every time. The unit conversion from kPa to Pa is where most points are lost. Manometer and hydrostatic problems are easy points if you draw the column.",
+    "Mech Materials": "Stress = force/area, strain = deformation/length, σ = Eε. Lock those down. Then bending and torsion are pattern recognition. The traps are which dimension is c and which gets cubed in I.",
+    "Dynamics": "Vibrations is reliably on the exam. Practice converting between angular frequency and Hz until you cannot get it wrong. Projectile and impulse problems are also recurring.",
+    "Heat Transfer": "Convection is Newton's law of cooling, conduction is Fourier's law, radiation is σT⁴ both ways. Composite walls add in series. Convert °C to K for radiation. That is most of the subject.",
+    "Mech Design": "Bearing life uses exponent 3 for balls, 10/3 for rollers. Spring rate is the equation you memorize once. Failure theories: know von Mises vs Tresca and when to use each.",
+    "Econ": "Memorize the four discrete cash flow factors and you have this subject. Present worth, future worth, P/A, A/F. About 4% of the exam so do not over-invest, just get those problems right."
+  };
+  document.getElementById('focus-title').textContent = `Start with: ${focusSubj}`;
+  document.getElementById('focus-body').textContent = focusCopy[focusSubj];
+
+  show('results');
+}
+
+// ===========================================================
+// BEEHIIV WIRING for quiz results
+// Replace BEEHIIV_QUIZ_ENDPOINT with your form endpoint.
+// Make sure beehiiv has these custom fields configured:
+//   score (integer), tier (text), weak_subject_1 (text), weak_subject_2 (text)
+// ===========================================================
+const BEEHIIV_QUIZ_ENDPOINT = 'https://embeds.beehiiv.com/REPLACE_WITH_REAL_QUIZ_FORM_ID';
+
+async function sendResults() {
+  const emailInput = document.getElementById('email');
+  const email = emailInput.value.trim();
+  if (!email || !email.includes('@') || !email.includes('.')) {
+    emailInput.style.outline = '2px solid #c2410c';
+    setTimeout(() => emailInput.style.outline = '', 2500);
+    return;
+  }
+
+  // Compute tier
+  const score = state.answers.filter(a => a.correct).length;
+  let tier = "foundation";
+  if (score >= 12) tier = "polish";
+  else if (score >= 8) tier = "working";
+
+  // Compute weakest two subjects (lowest pct - exam weight)
+  const bySubj = {};
+  state.answers.forEach(a => {
+    if (!bySubj[a.subject]) bySubj[a.subject] = { right: 0, total: 0 };
+    bySubj[a.subject].total++;
+    if (a.correct) bySubj[a.subject].right++;
+  });
+  const ranked = Object.keys(bySubj).map(s => ({
+    s,
+    score: (bySubj[s].right / bySubj[s].total) * 100 - SUBJECT_WEIGHTS[s] * 100
+  })).sort((a, b) => a.score - b.score);
+  const weak1 = ranked[0].s;
+  const weak2 = ranked.length > 1 ? ranked[1].s : ranked[0].s;
+
+  const btn = document.querySelector('.form-card button');
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+
+  try {
+    const formData = new FormData();
+    formData.append('email', email);
+    formData.append('custom_fields[score]', score);
+    formData.append('custom_fields[tier]', tier);
+    formData.append('custom_fields[weak_subject_1]', weak1);
+    formData.append('custom_fields[weak_subject_2]', weak2);
+    formData.append('utm_source', 'quiz');
+
+    await fetch(BEEHIIV_QUIZ_ENDPOINT, {
+      method: 'POST',
+      mode: 'no-cors',
+      body: formData
+    });
+
+    document.getElementById('success-msg').style.display = 'block';
+    document.querySelector('.form-card .form-row').style.display = 'none';
+  } catch (e) {
+    btn.textContent = 'Send the plan';
+    btn.disabled = false;
+    alert('Something went wrong. Try again or email andrew@femechlab.com.');
+  }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FE Mech Lab. Pass FE Mechanical with a recent grad who just did it.</title>
+<meta name="description" content="Free FE Mechanical cheat sheet covering the highest-leverage equations on the exam, the unit traps, and the mistakes that quietly cost points.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta property="og:title" content="FE Mech Lab. Pass FE Mechanical with a recent grad who just did it.">
+<meta property="og:description" content="Worked problems twice a week. Free cheat sheet at femechlab.com.">
+<meta property="og:image" content="https://femechlab.com/og-image.png">
+<meta property="og:url" content="https://femechlab.com/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FE Mech Lab">
+<meta name="twitter:description" content="Worked problems twice a week. Free cheat sheet at femechlab.com.">
+<meta name="twitter:image" content="https://femechlab.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0e1a;
+    --paper: #f5f1e8;
+    --paper-2: #ede7d6;
+    --teal: #0d9488;
+    --teal-bright: #14b8a6;
+    --rust: #c2410c;
+    --line: #2d2a24;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: var(--paper); color: var(--ink); }
+  body {
+    font-family: 'Inter', sans-serif;
+    font-size: 17px;
+    line-height: 1.55;
+    overflow-x: hidden;
+    /* subtle grid background, like a notebook */
+    background-image:
+      linear-gradient(rgba(10,14,26,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(10,14,26,0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: 0 0;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+
+  /* Header */
+  header {
+    padding: 28px 0 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .brand {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .brand .dot { color: var(--teal); }
+  .nav {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: #525252;
+    letter-spacing: 0.5px;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 64px 0 80px 0;
+    position: relative;
+  }
+  .label {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal);
+    padding: 6px 12px;
+    border: 1.5px solid var(--teal);
+    border-radius: 2px;
+    margin-bottom: 28px;
+  }
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(40px, 6.5vw, 84px);
+    line-height: 0.98;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 28px;
+    max-width: 900px;
+  }
+  h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--rust);
+  }
+  .subhead {
+    font-size: 21px;
+    line-height: 1.45;
+    max-width: 640px;
+    color: #2d2a24;
+    margin-bottom: 48px;
+  }
+
+  /* Form */
+  .form-card {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 36px 40px;
+    border-radius: 4px;
+    max-width: 560px;
+    box-shadow: 12px 12px 0 var(--teal);
+    position: relative;
+  }
+  .form-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal-bright);
+    margin-bottom: 14px;
+    display: block;
+  }
+  .form-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .form-row input {
+    flex: 1;
+    min-width: 220px;
+    padding: 16px 18px;
+    border: none;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    border-radius: 2px;
+    outline: 2px solid transparent;
+    transition: outline-color 0.15s;
+  }
+  .form-row input:focus { outline-color: var(--teal-bright); }
+  .form-row button {
+    padding: 16px 26px;
+    background: var(--teal);
+    color: white;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.15s;
+    white-space: nowrap;
+  }
+  .form-row button:hover { background: var(--teal-bright); }
+  .form-note {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #94a3b8;
+    margin-top: 16px;
+    letter-spacing: 0.3px;
+  }
+
+  /* What you get */
+  .section {
+    padding: 80px 0;
+    border-top: 1.5px solid var(--line);
+  }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 16px;
+  }
+  .section h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 56px;
+    max-width: 720px;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 32px 40px;
+  }
+  .item {
+    padding-top: 24px;
+    border-top: 1.5px solid var(--line);
+    position: relative;
+  }
+  .item-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--rust);
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+  .item h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .item p {
+    font-size: 15px;
+    line-height: 1.5;
+    color: #4a463d;
+  }
+
+  /* Founder */
+  .founder {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 80px 0;
+    margin-top: 0;
+  }
+  .founder .section-label { color: var(--teal-bright); }
+  .founder-grid {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .avatar {
+    width: 180px;
+    height: 220px;
+    background: var(--teal);
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+  }
+  .avatar::before {
+    content: "A";
+    position: absolute;
+    font-family: 'Fraunces', serif;
+    font-size: 140px;
+    font-weight: 800;
+    color: var(--ink);
+    top: 12px;
+    left: 32px;
+    line-height: 1;
+  }
+  .avatar::after {
+    content: "FOUNDER / 2026";
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--ink);
+    letter-spacing: 1.5px;
+    font-weight: 700;
+  }
+  .founder h2 {
+    color: var(--paper);
+    font-size: 36px;
+    margin-bottom: 24px;
+    max-width: 600px;
+  }
+  .founder p {
+    font-size: 17px;
+    line-height: 1.65;
+    color: #d4cfb8;
+    margin-bottom: 16px;
+    max-width: 600px;
+  }
+
+  /* Footer */
+  footer {
+    padding: 48px 0 40px 0;
+    border-top: 1.5px solid var(--line);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: #525252;
+    letter-spacing: 0.3px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  /* Diagonal accent */
+  .accent-line {
+    position: absolute;
+    top: 80px;
+    left: -28px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--teal);
+    transform: rotate(-90deg);
+    transform-origin: left top;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  @media (max-width: 900px) { .accent-line { display: none; } }
+
+  /* Cheat sheet visual */
+  .sheet-visual {
+    position: absolute;
+    right: -80px;
+    top: 100px;
+    width: 320px;
+    height: 420px;
+    background: white;
+    border: 1.5px solid var(--line);
+    border-radius: 2px;
+    box-shadow: -8px 8px 0 var(--ink);
+    transform: rotate(4deg);
+    padding: 24px;
+    display: none;
+    overflow: hidden;
+  }
+  .sheet-visual::before {
+    content: "FE MECH LAB";
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: var(--teal);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+  }
+  .sheet-visual h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    line-height: 1.1;
+    margin: 8px 0 16px 0;
+    font-weight: 700;
+  }
+  .sheet-eq {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    border-bottom: 1px dotted #ccc;
+    padding: 5px 0;
+    color: #333;
+  }
+  @media (min-width: 1100px) { .sheet-visual { display: block; } }
+
+  @media (max-width: 720px) {
+    .founder-grid { grid-template-columns: 1fr; gap: 32px; }
+    .form-card { padding: 28px 24px; box-shadow: 8px 8px 0 var(--teal); }
+    body { background-size: 24px 24px; }
+  }
+
+  /* Reveal animation */
+  .reveal { opacity: 0; transform: translateY(20px); animation: rise 0.8s ease forwards; }
+  .d1 { animation-delay: 0.05s; } .d2 { animation-delay: 0.15s; }
+  .d3 { animation-delay: 0.25s; } .d4 { animation-delay: 0.35s; }
+  @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="reveal d1">
+  <div class="brand">FE MECH<span class="dot">.</span>LAB</div>
+  <div class="nav"><a href="/blog/" style="color: inherit; text-decoration: none; margin-right: 18px;">BLOG</a><a href="/quiz/" style="color: inherit; text-decoration: none;">READINESS QUIZ</a></div>
+</header>
+
+<section class="hero">
+  <div class="accent-line">FE MECH LAB / V10.6 / 2026</div>
+
+  <div class="sheet-visual reveal d4">
+    <h4>FE Mechanical Formula Survival Guide</h4>
+    <div class="sheet-eq">Q − W = ΔU</div>
+    <div class="sheet-eq">σ = Mc / I</div>
+    <div class="sheet-eq">F = γh̄A</div>
+    <div class="sheet-eq">η = 1 − T_L/T_H</div>
+    <div class="sheet-eq">Re = ρVD/μ</div>
+    <div class="sheet-eq">τ = Tr / J</div>
+    <div class="sheet-eq">P_cr = π²EI/(KL)²</div>
+    <div class="sheet-eq">Q = εσA(T_s⁴ − T_sur⁴)</div>
+    <div class="sheet-eq">F = P(1+i)<sup>n</sup></div>
+  </div>
+
+  <span class="label reveal d1">Free / No upsell</span>
+  <h1 class="reveal d2">
+    The FE Mechanical equations<br>
+    that <em>actually</em> show up.<br>
+    On a few pages.
+  </h1>
+  <p class="subhead reveal d3">A free cheat sheet built off the current NCEES handbook, with the unit traps and mistakes that quietly cost people points.</p>
+
+  <div class="form-card reveal d4">
+    <span class="form-label">→ Send to my inbox</span>
+    <div class="form-row">
+      <input type="email" placeholder="you@somewhere.edu" id="email" required>
+      <button onclick="submit()">Send the cheat sheet</button>
+    </div>
+    <p class="form-note">One email most weeks. Unsubscribe anytime. I won't sell your address.</p>
+  </div>
+</section>
+
+<section class="section">
+  <p class="section-label">// 01 / What you get</p>
+  <h2>Built the way you'd actually study, not the way prep books are written.</h2>
+
+  <div class="grid-4">
+    <div class="item">
+      <div class="item-num">01.</div>
+      <h3>The highest-leverage formulas</h3>
+      <p>All seven major FE Mechanical subtopics, weighted by how often they appear on the exam.</p>
+    </div>
+    <div class="item">
+      <div class="item-num">02.</div>
+      <h3>The unit traps that cost points</h3>
+      <p>Sign conventions, absolute vs gauge, kelvin vs celsius. Called out per topic, not buried.</p>
+    </div>
+    <div class="item">
+      <div class="item-num">03.</div>
+      <h3>A "common mistakes" box per section</h3>
+      <p>The specific errors that generate most wrong answers. Learn the trap once, stop falling for it.</p>
+    </div>
+    <div class="item">
+      <div class="item-num">04.</div>
+      <h3>Constants worth memorizing</h3>
+      <p>g, R, σ_SB, ρ_water, the four or five values you'll plug in every other problem. One place.</p>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<section class="founder">
+  <div class="wrap">
+    <p class="section-label">// 02 / Who built this</p>
+    <div class="founder-grid">
+      <div class="avatar"></div>
+      <div>
+        <h2>I made this because the big prep courses cost a paycheck.</h2>
+        <p>I'm Andrew. Just finished my MS in Mechanical Engineering at Purdue. The material is current, not something I half remember from a decade ago.</p>
+        <p>The big FE prep courses run $1000 to $1500 for an exam most prepared people pass with a few focused weeks. You don't need that.</p>
+        <p>So this is the thing I wish existed when I was studying. Real problems, worked the way you'd actually work them under time, with the wrong turn you'd probably take first. I verify the tricky ones in Python so I don't hand you a confident wrong answer, which is the worst thing FE prep can do.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>
+    <span>© FE Mech Lab 2026 / femechlab.com</span>
+    <span><a href="/privacy" style="color: inherit; text-decoration: none; margin-right: 14px;">Privacy</a><a href="/terms" style="color: inherit; text-decoration: none; margin-right: 14px;">Terms</a><a href="/refunds" style="color: inherit; text-decoration: none;">Refunds</a></span>
+    <span>Not affiliated with or endorsed by NCEES.</span>
+  </footer>
+</div>
+
+<script>
+  // ===========================================================
+  // BEEHIIV WIRING
+  // Replace BEEHIIV_FORM_ENDPOINT below with your form endpoint
+  // from beehiiv: Audience > Subscribe Forms > Create > Copy URL
+  // ===========================================================
+  const BEEHIIV_FORM_ENDPOINT = 'https://embeds.beehiiv.com/REPLACE_WITH_REAL_FORM_ID';
+
+  async function submit() {
+    const emailInput = document.getElementById('email');
+    const email = emailInput.value.trim();
+    if (!email || !email.includes('@') || !email.includes('.')) {
+      emailInput.style.outline = '2px solid #c2410c';
+      emailInput.placeholder = 'Need a valid email';
+      emailInput.value = '';
+      setTimeout(() => { emailInput.style.outline = ''; emailInput.placeholder = 'you@somewhere.edu'; }, 2500);
+      return;
+    }
+
+    const btn = document.querySelector('.form-row button');
+    const originalText = btn.textContent;
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+
+    try {
+      const formData = new FormData();
+      formData.append('email', email);
+      // Optional: add source tracking
+      formData.append('utm_source', 'landing_page');
+
+      await fetch(BEEHIIV_FORM_ENDPOINT, {
+        method: 'POST',
+        mode: 'no-cors',  // beehiiv form endpoints require this
+        body: formData
+      });
+
+      // beehiiv's no-cors mode does not return a parseable response,
+      // so we assume success if no exception was thrown.
+      document.querySelector('.form-card').innerHTML =
+        '<div style="text-align:center; padding: 20px 0;">' +
+        '<span class="form-label" style="color: var(--teal-bright);">✓ SENT</span>' +
+        '<p style="font-size: 18px; margin-top: 12px; color: var(--paper);">Check your inbox in 2 minutes.</p>' +
+        '<p style="font-size: 13px; margin-top: 8px; color: #94a3b8;">If it does not arrive, check spam, then email andrew@femechlab.com.</p>' +
+        '</div>';
+    } catch (e) {
+      btn.textContent = originalText;
+      btn.disabled = false;
+      alert('Something went wrong. Try again or email andrew@femechlab.com directly.');
+    }
+  }
+  document.getElementById('email').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') submit();
+  });
+</script>
+
+</body>
+</html>
