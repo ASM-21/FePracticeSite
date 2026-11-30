@@ -666,6 +666,16 @@ async function sendResults() {
   const weak1 = ranked[0].s;
   const weak2 = ranked.length > 1 ? ranked[1].s : ranked[0].s;
 
+  // Until a real beehiiv form id is pasted above, posting would "succeed"
+  // silently (no-cors hides the 404) and the score would be lost.
+  if (BEEHIIV_QUIZ_ENDPOINT.includes('REPLACE_WITH')) {
+    window.location.href = 'mailto:andrew@femechlab.com'
+      + '?subject=' + encodeURIComponent('My FE Mechanical quiz results')
+      + '&body=' + encodeURIComponent('Email: ' + email + '\nScore: ' + score + ' (' + tier
+        + ')\nWeakest: ' + weak1 + ', ' + weak2 + '\nPlease send my study plan.');
+    return;
+  }
+
   const btn = document.querySelector('.form-card button');
   btn.textContent = 'Sending...';
   btn.disabled = true;
