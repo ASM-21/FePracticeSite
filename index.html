@@ -474,6 +474,16 @@
       return;
     }
 
+    // Until a real beehiiv form id is pasted above, posting would "succeed"
+    // silently (no-cors hides the 404) and the address would be lost.
+    // Hand the visitor a pre-filled email instead, so no signup disappears.
+    if (BEEHIIV_FORM_ENDPOINT.includes('REPLACE_WITH')) {
+      window.location.href = 'mailto:andrew@femechlab.com'
+        + '?subject=' + encodeURIComponent('Send me the FE Mechanical guide')
+        + '&body=' + encodeURIComponent('Please add ' + email + ' to the list.');
+      return;
+    }
+
     const btn = document.querySelector('.form-row button');
     const originalText = btn.textContent;
     btn.textContent = 'Sending...';
