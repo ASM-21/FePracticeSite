@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FE Mechanical Readiness Check / FE Mech Lab</title>
 <meta name="description" content="A 15-minute diagnostic to find out where you stand on the FE Mechanical exam and which subjects need the most work.">
+<link rel="canonical" href="https://femechlab.com/quiz/">
 <link rel="icon" type="image/png" href="/favicon.png">
 <meta property="og:title" content="FE Mechanical Readiness Check">
 <meta property="og:description" content="15-minute diagnostic. Per-subject score. Personalized study plan. Free.">
 <meta property="og:image" content="https://femechlab.com/og-image.png">
-<meta property="og:url" content="https://femechlab.com/quiz">
+<meta property="og:url" content="https://femechlab.com/quiz/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://femechlab.com/og-image.png">
@@ -404,7 +405,7 @@ const QUESTIONS = [
     q: "Find the gauge pressure at the bottom of a 10 m deep freshwater tank open to atmosphere.",
     options: ["10 kPa", "98 kPa", "101 kPa", "199 kPa"],
     correct: 1,
-    why: "P_gauge = ρgh = 1000 × 9.81 × 10 = 98,100 Pa = 98.1 kPa. Choice C is absolute pressure including atmospheric."
+    why: "P_gauge = ρgh = 1000 × 9.81 × 10 = 98,100 Pa = 98.1 kPa. Choice D is absolute pressure (98 + 101 kPa); choice C is atmospheric pressure alone."
   },
   {
     subject: "Fluids",
@@ -418,7 +419,7 @@ const QUESTIONS = [
     q: "A 20 mm diameter rod carries a 15 kN axial tensile load. Find the normal stress.",
     options: ["12 MPa", "24 MPa", "48 MPa", "75 MPa"],
     correct: 2,
-    why: "A = π(0.010)² = 3.14×10⁻⁴ m². σ = 15000/3.14×10⁻⁴ = 47.8 MPa. Choice C is the only one within rounding. Choice D uses D instead of D/2 for radius."
+    why: "A = π(0.010)² = 3.14×10⁻⁴ m². σ = 15000/3.14×10⁻⁴ = 47.8 MPa. Choice C is the only one within rounding. Choice A uses D instead of D/2 for radius."
   },
   {
     subject: "Mech Materials",
@@ -457,21 +458,12 @@ const QUESTIONS = [
   },
   {
     subject: "Econ",
-    q: "Find the present worth of $5,000 to be received 4 years from now at an interest rate of 8% per year.",
+    q: "Find the present worth of $5,000 to be received 4 years from now at an interest rate of 6% per year.",
     options: ["$3,675", "$3,960", "$4,630", "$5,408"],
     correct: 1,
-    why: "P = F(1+i)⁻ⁿ = 5000 × 1.08⁻⁴ = $3,675... wait, let me recompute. 1.08⁴ = 1.3605, so P = 5000/1.3605 = $3,675. Hmm, let me re-check what I verified. At 6%: 1.06⁴ = 1.2625, P = 5000/1.2625 = $3,960. The question uses 6%."
+    why: "P = F(1+i)⁻ⁿ = 5000 × 1.06⁻⁴ = 5000/1.2625 = $3,960. Choice A uses 8%, choice C discounts a single year at 8%, choice D compounds forward."
   }
 ];
-
-// Fix Q15 to match what we verified (6%):
-QUESTIONS[14] = {
-  subject: "Econ",
-  q: "Find the present worth of $5,000 to be received 4 years from now at an interest rate of 6% per year.",
-  options: ["$3,675", "$3,960", "$4,630", "$5,408"],
-  correct: 1,
-  why: "P = F(1+i)⁻ⁿ = 5000 × 1.06⁻⁴ = 5000/1.2625 = $3,960. Choice A uses 8%, choice C discounts only one year, choice D compounds forward."
-};
 
 // Subject weights (rough FE Mech distribution as fraction of exam)
 const SUBJECT_WEIGHTS = {
