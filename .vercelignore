@@ -1,0 +1,7 @@
+# Keep these out of the deployed site.
+# The Problem Book is a paid product sold through Gumroad; serving it from the
+# site would make it a free download at /FE-Mechanical-Problem-Book.pdf.
+FE-Mechanical-Problem-Book.pdf
+# Repo tooling, not site content.
+tools
+.github
