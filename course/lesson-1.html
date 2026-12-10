@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 1: Stress, Strain, and the Three Quantities You Carry / FE Mech Lab</title>
+<meta name="description" content="Free Lesson 1 of the FE Mech Lab mechanics of materials course: normal and shear stress, strain, E, and the area mistake the FE builds its first trap around.">
+<link rel="canonical" href="https://femechlab.com/course/lesson-1/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta property="og:title" content="Free lesson: Stress, Strain, and the Three Quantities You Carry">
+<meta property="og:description" content="Lesson 1 of the FE Mech Lab mechanics of materials course, with two checkpoints.">
+<meta property="og:image" content="https://femechlab.com/og-image.png">
+<meta property="og:url" content="https://femechlab.com/course/lesson-1/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://femechlab.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/_blog.css">
+<style>
+  .buy { display:flex; gap:16px; align-items:center; flex-wrap:wrap; margin:28px 0 36px; padding:22px 24px; background:var(--ink); color:var(--paper); border-radius:2px; box-shadow:10px 10px 0 var(--teal); }
+  .buy .price { font-family:'Fraunces',serif; font-size:40px; font-weight:800; line-height:1; }
+  .buy .what { font-size:15px; color:#d8d2c4; flex:1; min-width:200px; }
+  .btn { display:inline-block; font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; text-decoration:none; background:var(--teal); color:var(--paper); padding:14px 20px; border-radius:2px; border:0; cursor:pointer; }
+  .btn:hover { background:var(--rust); }
+  .btn.ghost { background:transparent; color:var(--ink); border:1.5px solid var(--ink); }
+  article code { font-family:'JetBrains Mono',monospace; font-size:.85em; background:var(--paper-2); padding:.08em .35em; border-radius:2px; }
+  .cp { border:1.5px solid var(--line); background:#fffdf8; padding:18px 20px; margin:22px 0; border-radius:2px; }
+  .cp .k { font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--teal); }
+  .cp p.stem { font-weight:500; margin:6px 0 12px; }
+  .cp label { display:flex; gap:10px; padding:7px 10px; border:1px solid transparent; border-radius:2px; cursor:pointer; font-size:17px; }
+  .cp label:hover { background:var(--paper-2); }
+  .cp label.right { border-color:#0f766e; background:#e6f4f1; }
+  .cp label.wrong { border-color:#b91c1c; background:#fbeaea; }
+  .cp .L { font-family:'JetBrains Mono',monospace; font-weight:700; min-width:1.4em; }
+  .cp .why { display:block; font-size:14px; color:var(--soft); }
+  .cp .sol { margin-top:12px; padding:10px 12px; background:var(--paper-2); font-size:16px; }
+  .cp .verdict { font-weight:700; margin-right:12px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin:18px 0 28px; }
+  .grid2 div { border:1.5px solid var(--line); padding:14px 16px; background:#fffdf8; }
+  .grid2 h3 { margin:0 0 6px !important; font-size:19px !important; }
+  .grid2 p { margin:0 !important; font-size:16px; }
+  article .grid2 p::first-line, article .cp p::first-line { font-family:inherit; font-size:inherit; font-weight:inherit; }
+  @media (max-width:640px) { .grid2 { grid-template-columns:1fr; } .buy .price { font-size:32px; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header class="site">
+  <div class="brand"><a href="/">FE MECH<span class="dot">.</span>LAB</a></div>
+  <a href="/course/" class="nav-link">← THE COURSE</a>
+</header>
+
+<article>
+
+<span class="label">// Lesson 1 of 15 / Free</span>
+<h1>Stress, strain, and the <em>three quantities</em> you carry.</h1>
+<p class="byline"><strong>FREE LESSON</strong> / MECHANICS OF MATERIALS FOR THE FE MECHANICAL</p>
+
+<blockquote>
+<p>Define normal stress, shear stress and strain, and learn the area mistake the FE builds its first trap around.</p>
+</blockquote>
+<h2>The idea</h2>
+<p>Stress is force divided by the area it acts on. There are two kinds:</p>
+<ul>
+<li><strong>Normal stress</strong>, <code>σ = P/A</code>, when the force is perpendicular to the area.</li>
+<li><strong>Shear stress</strong>, <code>τ = V/A</code>, when the force is parallel to the area.</li>
+</ul>
+<p>In SI the unit is the pascal, N/m². On the FE you will mostly see MPa, and the conversion that saves the most time is this one: <strong>1 MPa = 1 N/mm²</strong>. Cross-sections are almost always given in millimeters, so a load in newtons divided by an area in mm² is already in MPa.</p>
+<p>Stress is not force. Double the load and the stress doubles; double the area and it halves. Two bolts can carry the same load at very different stresses.</p>
+<p><strong>Strain</strong> is deformation per unit length, <code>ε = δ/L</code>. It has no units. A 1 m rod that stretches 1 mm has a strain of 0.001, or 1000 microstrain. Engineering metals in the elastic range sit around 10⁻⁴ to 10⁻³. A strain above about 0.01 means the material has yielded, the problem is about a polymer, or something was computed wrong.</p>
+<p>The third quantity is the <strong>modulus of elasticity</strong>, E. It links the other two in the elastic range: <code>σ = Eε</code>. Steel is about 200 GPa, aluminum about 70 GPa. Every topic in this course, from bending to buckling, is built from σ, ε and E.</p>
+<h2>The FE trap</h2>
+<p>The problem gives you a diameter. You need an area. The wrong answers on the screen come from:</p>
+<ul>
+<li>using the diameter where the radius belongs in <code>A = πr²</code> (area 4 times too big),</li>
+<li>mixing them, <code>A = πrD</code> (area 2 times too big),</li>
+<li>forgetting π, <code>A = D²</code>.</li>
+</ul>
+<p>Write <code>A = πD²/4</code> or <code>A = πr²</code> once, and check which one you are using every time.</p>
+<h2>Worked example 1: axial stress</h2>
+<p>A 10 mm diameter steel rod carries a 5 kN axial tensile load. Find the normal stress.</p>
+<ol>
+<li>Area: <code>A = π(5 mm)² = 78.5 mm²</code>.</li>
+<li>Stress: <code>σ = 5000 N / 78.5 mm² = 63.7 MPa</code>.</li>
+<li>Check: steel at 63.7 MPa is far below yield, so the elastic assumption holds.</li>
+</ol>
+<p>If you had used the diameter as the radius, you would get 15.9 MPa, and that number will be one of the choices.</p>
+<h2>Worked example 2: a pin in single shear</h2>
+<p>A 50 mm diameter pin joins two plates in a single-shear lap joint that transmits 20 kN. Find the average shear stress in the pin.</p>
+<ol>
+<li>The pin's cross-section carries the shear: <code>A = π(25 mm)² = 1,963 mm²</code>.</li>
+<li>Single shear means one cross-section carries the whole force: <code>τ = 20,000 / 1,963 = 10.2 MPa</code>.</li>
+</ol>
+<p>In a double-shear joint the force splits across two cross-sections and the stress would be 5.09 MPa. Read the joint carefully; single versus double shear is a factor of two that the FE loves.</p>
+<h2>Check yourself</h2>
+<p>A steel rod and an aluminum rod have the same length and diameter and carry the same tensile force. Which stretches more?</p>
+<p><strong>Answer:</strong> aluminum. The stress is the same in both, because force and area are the same. Strain is σ/E, and aluminum's E is smaller, so its strain is larger.</p>
+<h2>Takeaways</h2>
+<ol>
+<li>Stress is force over area. Compute the area from the geometry every time.</li>
+<li>Strain is deformation over length, unitless and small in the elastic range.</li>
+<li><code>σ = Eε</code> ties them together, with E as the material's stiffness.</li>
+</ol>
+
+<h2>Checkpoints</h2>
+<p>Answer before you look. When you check, every choice shows the mistake it stands for.</p>
+<div id="cps"></div>
+
+<div class="buy"><span class="price">$49</span><span class="what">That's Lesson 1. The course has 14 more, 28 more checkpoints and a timed mini-exam.</span><a class="btn" href="https://femechlab.gumroad.com/l/fe-mech-mechanics-of-materials">Get the course</a></div>
+
+</article>
+<script type="application/json" id="cp-data">[{"id": "L01-Q1", "lesson": 1, "stem": "A 12 mm diameter rod carries a 10 kN axial tensile load. What is the normal stress in the rod?", "answer": "A", "solution": "A = π(0.006 m)² = 1.131 × 10⁻⁴ m². σ = P/A = 10,000 N / 1.131 × 10⁻⁴ m² = 88.4 MPa.", "choices": [{"letter": "A", "text": "88.4 MPa", "why": null}, {"letter": "B", "text": "22.1 MPa", "why": "Used the diameter as the radius in A = πr², so the area is 4 times too big."}, {"letter": "C", "text": "44.2 MPa", "why": "Mixed radius and diameter, A = πrD, which doubles the area."}, {"letter": "D", "text": "69.4 MPa", "why": "Used A = D², forgetting the π/4."}]}, {"id": "L01-Q2", "lesson": 1, "stem": "A 20 mm diameter bolt in single shear carries a 30 kN transverse force. What is the average shear stress in the bolt?", "answer": "A", "solution": "Single shear: one cross-section carries the whole force. A = π(0.010 m)² = 3.142 × 10⁻⁴ m². τ = V/A = 95.5 MPa.", "choices": [{"letter": "A", "text": "95.5 MPa", "why": null}, {"letter": "B", "text": "23.9 MPa", "why": "Used the diameter as the radius, so the area is 4 times too big."}, {"letter": "C", "text": "47.7 MPa", "why": "Treated it as double shear and split the load over two areas."}, {"letter": "D", "text": "191 MPa", "why": "Applied the double-shear factor backwards, τ = 2V/A."}]}]</script>
+<script>
+(function () {
+  var Q = JSON.parse(document.getElementById('cp-data').textContent);
+  var box = document.getElementById('cps');
+  Q.forEach(function (q, i) {
+    var d = document.createElement('div'); d.className = 'cp';
+    var k = document.createElement('div'); k.className = 'k'; k.textContent = 'Checkpoint ' + (i + 1); d.appendChild(k);
+    var s = document.createElement('p'); s.className = 'stem'; s.textContent = q.stem; d.appendChild(s);
+    var labels = [];
+    q.choices.forEach(function (c) {
+      var lab = document.createElement('label');
+      var inp = document.createElement('input'); inp.type = 'radio'; inp.name = q.id; inp.value = c.letter;
+      var L = document.createElement('span'); L.className = 'L'; L.textContent = c.letter;
+      var t = document.createElement('span'); t.textContent = c.text;
+      lab.appendChild(inp); lab.appendChild(L); lab.appendChild(t); d.appendChild(lab); labels.push([lab, c, t]);
+    });
+    var row = document.createElement('p');
+    var b = document.createElement('button'); b.className = 'btn'; b.type = 'button'; b.textContent = 'Check answer';
+    row.appendChild(b); d.appendChild(row);
+    b.addEventListener('click', function () {
+      var pick = d.querySelector('input:checked'); if (!pick) return;
+      labels.forEach(function (x) {
+        var lab = x[0], c = x[1], t = x[2];
+        lab.querySelector('input').disabled = true;
+        if (c.letter === q.answer) lab.className = 'right'; else if (c.letter === pick.value) lab.className = 'wrong';
+        var w = document.createElement('span'); w.className = 'why'; w.textContent = c.why || 'Correct.'; t.appendChild(w);
+      });
+      row.innerHTML = '';
+      var v = document.createElement('span'); v.className = 'verdict';
+      v.textContent = pick.value === q.answer ? 'Right.' : 'Not this time. The answer is ' + q.answer + '.';
+      row.appendChild(v);
+      var sol = document.createElement('div'); sol.className = 'sol'; sol.textContent = q.solution; d.appendChild(sol);
+    });
+    box.appendChild(d);
+  });
+})();
+</script>
+
+<footer class="site">
+  <a href="/">Home</a>
+  <a href="/course/">Course</a>
+  <a href="/book/">Problem Book</a>
+  <a href="/quiz/">Quiz</a>
+  <a href="/blog/">Blog</a>
+  <a href="/refunds/">Refunds</a>
+  <a href="/terms/">Terms</a>
+  <span>© FE Mech Lab 2026. Not affiliated with or endorsed by NCEES.</span>
+</footer>
+
+</div>
+</body>
+</html>
