@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mechanics of Materials for the FE Mechanical: the course / FE Mech Lab</title>
+<meta name="description" content="Fifteen lessons, thirty checkpoints and a timed mini-exam on FE Mechanical mechanics of materials, where every wrong choice is a named mistake.">
+<link rel="canonical" href="https://femechlab.com/course/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta property="og:title" content="Mechanics of Materials for the FE Mechanical">
+<meta property="og:description" content="15 lessons, 30 checkpoints, a timed mini-exam. Every wrong choice is a named mistake.">
+<meta property="og:image" content="https://femechlab.com/og-image.png">
+<meta property="og:url" content="https://femechlab.com/course/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://femechlab.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/_blog.css">
+<style>
+  .buy { display:flex; gap:16px; align-items:center; flex-wrap:wrap; margin:28px 0 36px; padding:22px 24px; background:var(--ink); color:var(--paper); border-radius:2px; box-shadow:10px 10px 0 var(--teal); }
+  .buy .price { font-family:'Fraunces',serif; font-size:40px; font-weight:800; line-height:1; }
+  .buy .what { font-size:15px; color:#d8d2c4; flex:1; min-width:200px; }
+  .btn { display:inline-block; font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; text-decoration:none; background:var(--teal); color:var(--paper); padding:14px 20px; border-radius:2px; border:0; cursor:pointer; }
+  .btn:hover { background:var(--rust); }
+  .btn.ghost { background:transparent; color:var(--ink); border:1.5px solid var(--ink); }
+  article code { font-family:'JetBrains Mono',monospace; font-size:.85em; background:var(--paper-2); padding:.08em .35em; border-radius:2px; }
+  .cp { border:1.5px solid var(--line); background:#fffdf8; padding:18px 20px; margin:22px 0; border-radius:2px; }
+  .cp .k { font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--teal); }
+  .cp p.stem { font-weight:500; margin:6px 0 12px; }
+  .cp label { display:flex; gap:10px; padding:7px 10px; border:1px solid transparent; border-radius:2px; cursor:pointer; font-size:17px; }
+  .cp label:hover { background:var(--paper-2); }
+  .cp label.right { border-color:#0f766e; background:#e6f4f1; }
+  .cp label.wrong { border-color:#b91c1c; background:#fbeaea; }
+  .cp .L { font-family:'JetBrains Mono',monospace; font-weight:700; min-width:1.4em; }
+  .cp .why { display:block; font-size:14px; color:var(--soft); }
+  .cp .sol { margin-top:12px; padding:10px 12px; background:var(--paper-2); font-size:16px; }
+  .cp .verdict { font-weight:700; margin-right:12px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin:18px 0 28px; }
+  .grid2 div { border:1.5px solid var(--line); padding:14px 16px; background:#fffdf8; }
+  .grid2 h3 { margin:0 0 6px !important; font-size:19px !important; }
+  .grid2 p { margin:0 !important; font-size:16px; }
+  article .grid2 p::first-line, article .cp p::first-line { font-family:inherit; font-size:inherit; font-weight:inherit; }
+  @media (max-width:640px) { .grid2 { grid-template-columns:1fr; } .buy .price { font-size:32px; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header class="site">
+  <div class="brand"><a href="/">FE MECH<span class="dot">.</span>LAB</a></div>
+  <a href="/" class="nav-link">← HOME</a>
+</header>
+
+<article>
+
+<span class="label">// Course / Written edition</span>
+<h1>Mechanics of Materials, <em>built around the traps</em>.</h1>
+<p class="dek">Mechanics of materials carries 9 to 14 questions on the FE Mechanical, and the wrong answers come from the same handful of mistakes: the wrong c, the wrong area, the wrong K. This course teaches each topic with those mistakes in the middle of it.</p>
+
+<div class="buy"><span class="price">$49</span><span class="what">Written edition. Video lessons added free as they're recorded.</span><a class="btn" href="https://femechlab.gumroad.com/l/fe-mech-mechanics-of-materials">Get the course</a></div>
+
+<h2>What you get</h2>
+<div class="grid2">
+  <div><h3>15 lessons</h3><p>From stress and strain to combined loading, failure theories and buckling. Each one has two fully worked examples and the trap the FE builds around that topic, with to-scale figures for bending, shear, torsion, Mohr's circle and buckling.</p></div>
+  <div><h3>30 checkpoints</h3><p>Two per lesson, in FE format. When you check your answer, every choice shows the mistake that produces it, so a miss tells you what to fix.</p></div>
+  <div><h3>A timed mini-exam</h3><p>Twenty questions in 60 minutes, the real exam's pace. You get a score by lesson and a link back to each lesson you need.</p></div>
+  <div><h3>Works offline, prints clean</h3><p>One course file that opens in any browser and saves your progress, plus a 63-page PDF with the answers at the back.</p></div>
+</div>
+
+<h2>The lessons</h2>
+<ol><li>Stress, Strain, and the Three Quantities You Carry</li><li>Hooke&#x27;s Law and Why Linearity Matters</li><li>Axial Deformation in Real Members</li><li>Thermal Stress and Constrained Members</li><li>Statically Indeterminate Axial Problems</li><li>Bending Stress, σ = Mc/I, Done Right</li><li>Beam Section Properties and the Parallel Axis Theorem</li><li>Transverse Shear Stress, τ = VQ/(Ib)</li><li>Torsion of Solid and Hollow Circular Shafts</li><li>Principal Stress and Mohr&#x27;s Circle</li><li>Combined Loading</li><li>Failure Theories, von Mises and Tresca</li><li>Stress Concentrations and the K_t Multiplier</li><li>Buckling of Columns</li><li>Speed Drills and Test-Day Tactics</li></ol>
+
+<p><a href="/course/lesson-1/">Read Lesson 1 free</a>, with its two checkpoints, before you buy.</p>
+
+<h2>Why the wrong answers matter</h2>
+<p>A FE question's wrong choices aren't random. Use the diameter where the radius belongs and you get one of them. Put the full depth in for c and you get another. Every distractor in this course is computed from the specific mistake it stands for, and the explanation names it. After a few lessons you start to see the trap before you step in it.</p>
+<p>Every number in every lesson is computed in code and checked before each build, so no worked example disagrees with its own arithmetic. If you find an error anyway, email andrew@femechlab.com and I'll fix it and send you the corrected edition.</p>
+
+<h2>Who it's for</h2>
+<ul>
+<li>Mechanical engineering students and recent grads sitting the FE in the next few months.</li>
+<li>Anyone who keeps missing bending, torsion or combined-loading problems in practice sets.</li>
+<li>People who want depth on one high-weight subject, not another broad sweep.</li>
+</ul>
+<h2>Who it isn't for</h2>
+<ul>
+<li>Anyone who hasn't taken an undergraduate mechanics of materials course. This builds on that; it doesn't replace it.</li>
+<li>Anyone looking for a full FE course. This is one subject, done properly.</li>
+</ul>
+
+<h2>The edition, plainly</h2>
+<p>This is the written edition: the lessons are text, with worked examples, not video. Video lessons are planned, and everyone who buys this edition gets them free when they ship. The refund policy is the usual one: seven days, no questions, one email.</p>
+
+<div class="buy"><span class="price">$49</span><span class="what">15 lessons, 30 checkpoints, a timed mini-exam. Instant download.</span><a class="btn" href="https://femechlab.gumroad.com/l/fe-mech-mechanics-of-materials">Get the course</a></div>
+
+</article>
+
+<footer class="site">
+  <a href="/">Home</a>
+  <a href="/course/">Course</a>
+  <a href="/book/">Problem Book</a>
+  <a href="/quiz/">Quiz</a>
+  <a href="/blog/">Blog</a>
+  <a href="/refunds/">Refunds</a>
+  <a href="/terms/">Terms</a>
+  <span>© FE Mech Lab 2026. Not affiliated with or endorsed by NCEES.</span>
+</footer>
+
+</div>
+</body>
+</html>
