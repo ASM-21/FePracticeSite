@@ -391,7 +391,7 @@ const QUESTIONS = [
     q: "Air in a 1 m³ tank at 100 kPa and 300 K (R = 287 J/kg·K). Find the mass.",
     options: ["0.116 kg", "1.16 kg", "11.6 kg", "116 kg"],
     correct: 1,
-    why: "m = PV/(RT) = 100000 × 1 / (287 × 300) = 1.16 kg. Choice A drops a factor of 10, choice D uses kPa as Pa."
+    why: "m = PV/(RT) = 100000 × 1 / (287 × 300) = 1.16 kg. Choice A is 10 times too small and choice D 100 times too large: unit-prefix slips. Keep P in Pa with R in J/kg·K, or kPa with kJ/kg·K."
   },
   {
     subject: "Fluids",
@@ -461,7 +461,7 @@ const QUESTIONS = [
     q: "Find the present worth of $5,000 to be received 4 years from now at an interest rate of 6% per year.",
     options: ["$3,675", "$3,960", "$4,630", "$5,408"],
     correct: 1,
-    why: "P = F(1+i)⁻ⁿ = 5000 × 1.06⁻⁴ = 5000/1.2625 = $3,960. Choice A uses 8%, choice C discounts a single year at 8%, choice D compounds forward."
+    why: "P = F(1+i)⁻ⁿ = 5000 × 1.06⁻⁴ = 5000/1.2625 = $3,960. Choice A uses 8%, choice C discounts a single year at 8%. Choice D is more than the $5,000 itself, which a present worth of money received later can never be at a positive interest rate."
   }
 ];
 
