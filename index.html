@@ -345,9 +345,20 @@
     padding: 5px 0;
     color: #333;
   }
-  @media (min-width: 1100px) { .sheet-visual { display: block; } }
+  /* the card sits 80px past the column, so show it only where that fits */
+  @media (min-width: 1260px) {
+    .sheet-visual { display: block; }
+    /* keep the headline and subhead clear of the cheat sheet card */
+    .hero h1, .hero .subhead { max-width: calc(100% - 300px); }
+    .hero h1 { font-size: clamp(40px, 5vw, 72px); }
+  }
 
   @media (max-width: 720px) {
+    header { flex-direction: column; align-items: flex-start; gap: 14px; }
+    .nav { display: flex; flex-wrap: wrap; row-gap: 2px; }
+    .nav a { white-space: nowrap; padding: 4px 0; }
+    .hero { padding-top: 44px; }
+    .subhead { font-size: 19px; }
     .founder-grid { grid-template-columns: 1fr; gap: 32px; }
     .form-card { padding: 28px 24px; box-shadow: 8px 8px 0 var(--teal); }
     body { background-size: 24px 24px; }
