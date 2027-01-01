@@ -96,11 +96,6 @@ h1 em { font-style: italic; font-weight: 400; color: var(--rust); }
 article p {
   margin-bottom: 18px;
 }
-article p:first-of-type::first-line {
-  font-family: 'Fraunces', serif;
-  font-size: 20px;
-  font-weight: 500;
-}
 article h2 {
   font-family: 'Fraunces', serif;
   font-size: 30px;
@@ -311,6 +306,8 @@ footer.site a:hover { color: var(--teal); }
 
 @media (max-width: 600px) {
   body { font-size: 17px; padding: 20px 18px 60px; }
+  header.site { gap: 16px; }
+  .dek { font-size: 18px; }
   article h2 { font-size: 26px; }
   .cta-card { padding: 22px 22px; box-shadow: 4px 4px 0 var(--teal); }
   .cta-card a.btn-secondary { margin-left: 0; margin-top: 8px; }

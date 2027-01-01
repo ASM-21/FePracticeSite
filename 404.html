@@ -94,6 +94,11 @@
   }
   .f1 { top: -40px; right: -30px; font-size: 38px; transform: rotate(8deg); }
   .f2 { bottom: -60px; left: -40px; font-size: 32px; transform: rotate(-6deg); }
+  @media (max-width: 640px) {
+    body { overflow-x: hidden; }
+    .f1 { right: 0; }
+    .f2 { left: 0; }
+  }
   .brand-mark {
     position: absolute;
     top: 24px;
